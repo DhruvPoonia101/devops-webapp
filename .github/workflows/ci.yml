@@ -13,13 +13,21 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v3
 
-      - name: Display Build Message
-        run: echo "Build Successful!"
+      - name: Simulate Build
+        run: echo "Building project..."
 
-      - name: Send Slack Notification
-        if: always()
+      # SUCCESS MESSAGE
+      - name: Slack Success Notification
+        if: success()
         run: |
           curl -X POST -H 'Content-type: application/json' \
-          --data "{\"text\":\"🚀 CI Pipeline completed for devops-webapp!\"}" \
+          --data "{\"text\":\"✅ Build SUCCESS for devops-webapp 🚀\"}" \
           ${{ secrets.SLACK_WEBHOOK }}
-        
+
+      # FAILURE MESSAGE
+      - name: Slack Failure Notification
+        if: failure()
+        run: |
+          curl -X POST -H 'Content-type: application/json' \
+          --data "{\"text\":\"❌ Build FAILED for devops-webapp ⚠️\"}" \
+          ${{ secrets.SLACK_WEBHOOK }}
